@@ -1,0 +1,34 @@
+{
+  "name": "create-rxjs-react-template",
+  "version": "0.1.0",
+  "description": "Create a new React + RxJS app with opinionated patterns",
+  "type": "module",
+  "bin": {
+    "create-rxjs-react-template": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "template"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "bun run build"
+  },
+  "keywords": [
+    "react",
+    "rxjs",
+    "template",
+    "create-app",
+    "react-rxjs"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+
