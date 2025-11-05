@@ -1,17 +1,11 @@
 import { useServices } from './use-services';
-import { useMemo } from 'react';
-import { bind } from '@react-rxjs/core';
+import { useObservable } from './use-observable';
 
 export const useCounter = () => {
   const services = useServices();
   const subject = services.counterSubject;
-  
-  const [useCountInternal] = useMemo(
-    () => bind(subject.value$, subject.getValue()),
-    [subject]
-  );
-  
-  const count = useCountInternal();
+
+  const count = useObservable(subject.value$, subject.getValue());
 
   return {
     count,

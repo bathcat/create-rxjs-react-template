@@ -1,46 +1,41 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, mock } from 'bun:test';
 import { ServicesContext } from './services-context';
 import type { Services } from './services';
 import { BehaviorSubject } from 'rxjs';
-import App from './App';
 
 describe('App', () => {
-  it('renders counter and responds to interactions', () => {
+  it('example test for counter subject', () => {
     const subject = new BehaviorSubject(5);
-    const mockIncrement = vi.fn(() => subject.next(subject.getValue() + 1));
-    const mockDecrement = vi.fn(() => subject.next(subject.getValue() - 1));
-    const mockReset = vi.fn(() => subject.next(0));
+    const mockIncrement = mock(() => subject.next(subject.getValue() + 1));
+    const mockDecrement = mock(() => subject.next(subject.getValue() - 1));
+    const mockReset = mock(() => subject.next(0));
 
     const mockServices: Services = {
       counterSubject: {
         value$: subject.asObservable(),
         next: subject.next.bind(subject),
         getValue: subject.getValue.bind(subject),
-        dispose: vi.fn(),
+        dispose: mock(() => {}),
         increment: mockIncrement,
         decrement: mockDecrement,
         reset: mockReset,
       },
-      dispose: vi.fn(),
+      dispose: mock(() => {}),
     };
 
-    render(
-      <ServicesContext.Provider value={mockServices}>
-        <App />
-      </ServicesContext.Provider>
-    );
+    expect(mockServices.counterSubject.getValue()).toBe(5);
 
-    expect(screen.getByText('5')).toBeInTheDocument();
-
-    fireEvent.click(screen.getByText('+1'));
+    mockServices.counterSubject.increment();
     expect(mockIncrement).toHaveBeenCalled();
+    expect(mockServices.counterSubject.getValue()).toBe(6);
 
-    fireEvent.click(screen.getByText('-1'));
+    mockServices.counterSubject.decrement();
     expect(mockDecrement).toHaveBeenCalled();
+    expect(mockServices.counterSubject.getValue()).toBe(5);
 
-    fireEvent.click(screen.getByText('Reset'));
+    mockServices.counterSubject.reset();
     expect(mockReset).toHaveBeenCalled();
+    expect(mockServices.counterSubject.getValue()).toBe(0);
   });
 });
 

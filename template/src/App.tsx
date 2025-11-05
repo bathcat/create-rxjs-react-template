@@ -1,4 +1,5 @@
 import { useCounter } from './hooks/use-counter';
+import { Button } from '@/components/ui/button';
 
 function App() {
   const { count, increment, decrement, reset } = useCounter();
@@ -21,26 +22,31 @@ function App() {
         </div>
         
         <div className="flex gap-3 mb-4">
-          <button
+          <Button
             onClick={decrement}
-            className="flex-1 bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 active:scale-95 transform"
+            variant="destructive"
+            size="lg"
+            className="flex-1"
           >
             -1
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={increment}
-            className="flex-1 bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 active:scale-95 transform"
+            size="lg"
+            className="flex-1 bg-green-500 hover:bg-green-600"
           >
             +1
-          </button>
+          </Button>
         </div>
         
-        <button
+        <Button
           onClick={reset}
-          className="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
+          variant="outline"
+          size="lg"
+          className="w-full"
         >
           Reset
-        </button>
+        </Button>
         
         <div className="mt-8 pt-6 border-t border-gray-200">
           <p className="text-sm text-gray-500 text-center">
